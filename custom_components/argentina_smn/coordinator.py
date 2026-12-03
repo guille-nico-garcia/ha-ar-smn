@@ -10,7 +10,7 @@ from typing import Any
 
 import aiohttp
 import async_timeout
-from scrapling.fetchers import AsyncFetcher
+from curl_cffi.requests import AsyncSession
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE
@@ -63,19 +63,15 @@ class SMNTokenManager:
             return {}
 
     async def fetch_token(self) -> str:
-        """Fetch JWT token from SMN website using Scrapling to bypass Cloudflare."""
+        """Fetch JWT token from SMN website using curl_cffi to bypass Cloudflare."""
         try:
-            _LOGGER.debug("Fetching JWT token from %s with Scrapling", TOKEN_URL)
-            async with async_timeout.timeout(20):
-                response = await AsyncFetcher.get(
-                    TOKEN_URL,
-                    impersonate="chrome",
-                    stealthy_headers=True,
-                )
+            _LOGGER.debug("Fetching JWT token from %s with curl_cffi", TOKEN_URL)
+            async with AsyncSession(impersonate="chrome") as session:
+                response = await session.get(TOKEN_URL, timeout=20)
 
-                if response.status != 200:
+                if response.status_code != 200:
                     raise UpdateFailed(
-                        f"HTTP {response.status} fetching token from {TOKEN_URL}"
+                        f"HTTP {response.status_code} fetching token from {TOKEN_URL}"
                     )
 
                 html = response.text
@@ -133,7 +129,7 @@ class SMNTokenManager:
                 return token
 
         except Exception as err:
-            _LOGGER.error("Error fetching token with Scrapling: %s", err, exc_info=True)
+            _LOGGER.error("Error fetching token with curl_cffi: %s", err, exc_info=True)
             raise UpdateFailed(f"Error fetching token: {err}") from err
 
     async def get_token(self) -> str:
