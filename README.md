@@ -4,6 +4,14 @@ Home Assistant integration for Argentina's National Weather Service (Servicio Me
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/custom-components/hacs)
 
+> **Note about this fork:** This repository is a modified fork of
+> [catastrophicode/ha-ar-smn](https://github.com/catastrophicode/ha-ar-smn).
+>
+> ### Changes in this version
+> - Updated `TOKEN_URL` to `https://www.smn.gob.ar/` (the old `ws2.smn.gob.ar` endpoint is no longer active).
+> - Switched JWT token fetching to `curl_cffi` to bypass Cloudflare's `403 Forbidden` challenge.
+> - Added local SMN brand icons and logos under `custom_components/argentina_smn/brand/`.
+
 ## Features
 
 ### Weather Entity
