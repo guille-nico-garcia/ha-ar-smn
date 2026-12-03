@@ -33,7 +33,7 @@ API_SHORTTERM_ALERT_ENDPOINT: Final = f"{API_BASE_URL}/warning/shortterm/locatio
 API_HEAT_WARNING_ENDPOINT: Final = f"{API_BASE_URL}/warning/heat/area"
 
 # Token endpoint
-TOKEN_URL: Final = "https://ws2.smn.gob.ar/"
+TOKEN_URL: Final = "https://www.smn.gob.ar/"
 
 # Default onboarding locations (Buenos Aires)
 DEFAULT_HOME_LATITUDE: Final = -34.6037
